@@ -1,3 +1,4 @@
+import utils.session
 from langchain.chat_models import ChatOpenAI
 from langchain.chains import ConversationChain
 from langchain.chains.conversation.memory import ConversationBufferWindowMemory
@@ -17,6 +18,7 @@ from dbinventory import InventoryFetcher
 import keys
 
 
+import utils.transport
 os.environ['OPENAI_API_KEY']=keys.OPENAI_KEY
 st.subheader("Chatbot")
 
@@ -244,6 +246,7 @@ if selected == "User Specific":
 
     if st.session_state.authenticated:
         st.success("Authentication successful! You can now access the chat.")
+        # st.session_state.authenticated = transaction_fetcher.getAppointments(name)
         show_chat(customer_id, name, st.session_state.authenticated)
 
 
@@ -254,7 +257,7 @@ if selected == "User Specific":
     
 if selected == "Inventory": 
     db_params2 = {
-        'dbname': 'Converge-Inventory',
+        'dbname': 'medicines',
         'user': 'postgres',
         'password': 'password',
         'host': 'localhost'
